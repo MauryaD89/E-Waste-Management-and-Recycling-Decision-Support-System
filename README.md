@@ -1,41 +1,64 @@
-# EcoCycle AI — E-Waste Management & Recycling Decision Support System
+<div align="center">
 
-An AI-powered full-stack decision support system designed to assist individuals, recyclers, and organizations with electronic waste (e-waste) classification, safe disposal pathways, material recovery insights, and regulatory compliance using Retrieval-Augmented Generation (RAG) and the Google Gemini API.
+# ♻️ EcoCycle AI — E-Waste Management & Recycling Decision Support System
 
----
+**An AI-powered full-stack decision support platform for electronic waste classification, hazardous material assessment, material recovery estimation, and regulatory compliance using Retrieval-Augmented Generation (RAG) and Google Gemini.**
 
-## Key Features
+![TypeScript](https://img.shields.io/badge/TypeScript-96%25-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![React](https://img.shields.io/badge/React-Vite-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-Backend-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Python](https://img.shields.io/badge/Python-RAG_Service-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Google Gemini](https://img.shields.io/badge/Google_Gemini-AI-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)
+![FAISS](https://img.shields.io/badge/FAISS-Vector_Search-00599C?style=for-the-badge)
+![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)
 
-- **AI-Powered E-Waste Classification & Guidance:** Leverages Google Gemini models to identify electronic components, assess hazardous materials, and recommend optimal recycling or refurbishment pathways.
-- **Regulatory & Compliance RAG Pipeline:** Dedicated Python microservice utilizing FAISS vector embeddings to retrieve accurate, context-grounded e-waste management rules and compliance guidelines.
-- **Role-Based Decision Support:** Structured workflows for consumers, collection centers, and compliance administrators with local authentication and JWT session management.
-- **Full-Stack Type-Safe Architecture:** Shared TypeScript schemas across client and server ensure reliable data validation and clean API contracts.
-- **Security Threat Modeling:** Includes OWASP Threat Dragon models (`ThreatDragonModels/`) documenting system trust boundaries, data flows, and security mitigations.
-
----
-
-## Tech Stack
-
-| Layer | Technologies |
-| :--- | :--- |
-| **Frontend** | React, TypeScript, Vite, Tailwind CSS, shadcn/ui (`components.json`) |
-| **Backend API** | Node.js, TypeScript (`tsconfig.server.json`), JWT Authentication |
-| **AI & RAG Service** | Python, FAISS Vector Store (`rag/`), Google Gemini API (`gemini-2.5-flash-lite`) |
-| **Database** | SQLite (`data/database.sqlite`) |
-| **Security & Modeling** | OWASP Threat Dragon (`ThreatDragonModels/`) |
+</div>
 
 ---
 
-## Project Structure
+## 📋 Table of Contents
+- [Problem Statement & Solution](#-problem-statement--solution)
+- [System Architecture](#-system-architecture)
+- [Core Features & Workflows](#-core-features--workflows)
+- [Tech Stack](#-tech-stack)
+- [Project Structure](#-project-structure)
+- [Environment Configuration](#-environment-configuration)
+- [Local Setup & Installation](#-local-setup--installation)
+- [Security & Threat Modeling](#-security--threat-modeling)
+- [Screenshots](#-screenshots)
+- [Future Roadmap](#-future-roadmap)
 
-```text
-E-Waste-Management-and-Recycling-Decision-Support-System/
-├── client/                  # React + TypeScript + Vite frontend application
-├── server/                  # Node.js + TypeScript backend API & Gemini orchestration
-├── rag/                     # Python RAG microservice & FAISS vector index pipeline
-├── shared/                  # Shared TypeScript types, constants, and validation schemas
-├── scripts/                 # Utility, seeding, and setup scripts
-├── data/                    # Local SQLite database storage (gitignored)
-├── ThreatDragonModels/      # System architecture & security threat models
-├── .env.example             # Root server environment template
-└── package.json             # Project scripts and Node dependencies
+---
+
+## 🎯 Problem Statement & Solution
+
+### The Challenge
+Rapid turnover of consumer and enterprise electronics generates complex waste streams containing both **hazardous substances** (lead, mercury, cadmium, brominated flame retardants) and **recoverable precious metals** (gold, copper, palladium, lithium). Individuals, collection centers, and recyclers often struggle to:
+1. Identify exact component categories and toxic risk levels of discarded devices.
+2. Navigate evolving E-Waste Management Rules, Extended Producer Responsibility (EPR) norms, and safe dismantling guidelines.
+3. Decide between refurbishment, component harvesting, or certified hazardous disposal.
+
+### The Solution
+**EcoCycle AI** combines **Google Gemini generative reasoning** with a **dedicated Python + FAISS Retrieval-Augmented Generation (RAG) microservice** to deliver grounded, actionable recycling decisions backed by regulatory documentation rather than generic LLM guesses.
+
+---
+
+## 🏗️ System Architecture
+
+```mermaid
+flowchart TD
+    User([👤 User / Recycler / Admin]) -->|HTTPS / UI| Client[⚛️ React + Vite + Tailwind Client]
+    Client -->|REST API + JWT Auth| Server[🟢 Node.js + TypeScript Backend]
+    
+    subgraph Data & Security Layer
+        Server <-->|Read / Write| DB[(🗄️ SQLite Database)]
+        Shared[📦 Shared TypeScript Schemas] -.->|Type Validation| Client
+        Shared -.->|Type Validation| Server
+    end
+
+    subgraph AI & Retrieval Engine
+        Server -->|Classification & Synthesis| Gemini[✨ Google Gemini API]
+        Server -->|Regulatory Context Query| RAG[🐍 Python RAG Microservice]
+        RAG <-->|Semantic Similarity Search| FAISS[(🔍 FAISS Vector Index + Metadata)]
+    end
